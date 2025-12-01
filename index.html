@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Show de Notão</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f0ff;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            transition: background 1s ease;
+        }
+
+        #container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+        }
+
+        .hidden { display: none; }
+
+        .alternativa {
+            background: #dfeaff;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .alternativa:hover {
+            background: #c8dcff;
+        }
+
+        .selecionada {
+            background: #b5d2ff;
+            border-color: #4a8cff;
+        }
+
+        .correta {
+            background: #8dffa3 !important;
+            border-color: #2ea44f !important;
+        }
+
+        .incorreta {
+            background: #ff9a9a !important;
+            border-color: #cc0000 !important;
+        }
+
+        button {
+            padding: 10px 18px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #4a8cff;
+            color: white;
+            transition: opacity 0.3s ease;
+        }
+
+        button:disabled {
+            background: #9bbcff !important;
+            color: #f0f0f0 !important;
+            opacity: 0.4;
+            cursor: default;
+        }
+
+        #resultadoArea {
+            margin-top: 40px;
+            font-size: 26px;
+        }
+
+        .perdeu {
+            background: black !important;
+            filter: grayscale(100%);
+            color: white !important;
+        }
+
+        @keyframes piscar {
+            0% { color: red; }
+            25% { color: blue; }
+            50% { color: green; }
+            75% { color: purple; }
+            100% { color: red; }
+        }
+
+        .notao {
+            font-size: 48px;
+            font-weight: bold;
+            animation: piscar 2s infinite;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="container">
+
+    <h1>Show de notão</h1>
+
+    <div id="jogo">
+        <h2 id="perguntaTexto"></h2>
+
+        <div id="alternativas"></div>
+
+        <button id="confirmarBtn" disabled>Confirmar</button>
+        <button id="pararBtn">Parar</button>
+
+        <hr>
+
+        <h3>Ajuda</h3>
+
+        <button id="puloBtn">Pulo</button>
+        <button id="cartasBtn">Cartas</button>
+        <button id="consultaBtn">Consulta</button>
+    </div>
+
+    <div id="resultadoArea" class="hidden"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
